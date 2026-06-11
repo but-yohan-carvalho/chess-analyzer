@@ -1,0 +1,1117 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* Palette de couleurs */
+  --bg-main: #0a0d16;
+  --bg-card: rgba(21, 28, 45, 0.7);
+  --bg-card-hover: rgba(27, 36, 58, 0.85);
+  --border-color: rgba(56, 189, 248, 0.15);
+  --border-glow: rgba(59, 130, 246, 0.4);
+  
+  --color-primary: #3b82f6;      /* Bleu néon */
+  --color-primary-glow: rgba(59, 130, 246, 0.3);
+  --color-secondary: #8b5cf6;    /* Violet */
+  --color-success: #10b981;      /* Vert (Victoire) */
+  --color-success-bg: rgba(16, 185, 129, 0.1);
+  --color-error: #ef4444;        /* Rouge (Défaite) */
+  --color-error-bg: rgba(239, 68, 68, 0.1);
+  --color-warning: #f59e0b;      /* Orange (Temps) */
+  --color-info: #06b6d4;         /* Turquoise (Ouvertures) */
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 15px rgba(59, 130, 246, 0.35);
+  
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+/* ==========================================================================
+   RESET & ELEMENTS DE BASE
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+}
+
+.app-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  flex: 1;
+}
+
+/* ==========================================================================
+   HEADER COMPONENT
+   ========================================================================== */
+.app-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.app-header .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.chess-knight-icon {
+  color: var(--color-primary);
+  filter: drop-shadow(0 0 8px var(--color-primary-glow));
+  animation: float 4s ease-in-out infinite;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, var(--color-text-primary) 30%, var(--color-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.app-header .subtitle {
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   CARDS & STRUCTURE GENERALES
+   ========================================================================== */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 30px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  background-color: var(--bg-card-hover);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   FORMULAIRE DE RECHERCHE
+   ========================================================================== */
+.search-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+/* Sélecteur de Plateforme */
+.platform-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.platform-selector input[type="radio"] {
+  display: none;
+}
+
+.platform-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.02);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.platform-selector input[type="radio"]:checked + .platform-btn {
+  color: var(--color-text-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.2);
+}
+
+.lichess-btn:hover, .platform-selector #platformLichess:checked + .lichess-btn {
+  background-color: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.chesscom-btn:hover, .platform-selector #platformChessCom:checked + .chesscom-btn {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+/* Champ de saisie et bouton d'envoi */
+.input-wrapper {
+  display: flex;
+  gap: 12px;
+  position: relative;
+}
+
+.input-wrapper input {
+  flex: 1;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  font-size: 1.05rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-wrapper input:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.input-wrapper button {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0 30px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.input-wrapper button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
+}
+
+.input-wrapper button:active {
+  transform: translateY(0);
+}
+
+.arrow-icon {
+  transition: transform 0.3s ease;
+}
+
+.input-wrapper button:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Responsive Form */
+@media (max-width: 600px) {
+  .input-wrapper {
+    flex-direction: column;
+  }
+  .input-wrapper button {
+    padding: 16px;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   ETAT DE CHARGEMENT & ERREURS
+   ========================================================================== */
+.loading-section {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: fadeIn 0.4s ease;
+}
+
+/* Spinner d'échecs */
+.chess-spinner {
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.cube1, .cube2 {
+  background-color: var(--color-primary);
+  width: 15px;
+  height: 15px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: sk-cubemove 1.8s infinite ease-in-out;
+}
+
+.cube2 {
+  background-color: var(--color-secondary);
+  animation-delay: -0.9s;
+}
+
+.loading-section h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.loading-section p {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+.progress-bar-container {
+  width: 100%;
+  max-width: 400px;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 30%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  border-radius: 3px;
+  animation: progressPulse 2s infinite ease-in-out;
+}
+
+.error-section {
+  text-align: center;
+  border-color: rgba(239, 68, 68, 0.3);
+  animation: fadeIn 0.4s ease;
+}
+
+.error-icon {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.error-section h3 {
+  color: var(--color-error);
+  margin-bottom: 8px;
+}
+
+.error-section p {
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   RAPPORT : EN-TETE & VUE D'ENSEMBLE
+   ========================================================================== */
+.report-section {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  animation: fadeIn 0.6s ease;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  background: linear-gradient(135deg, rgba(21, 28, 45, 0.8) 0%, rgba(15, 22, 36, 0.9) 100%);
+  border-left: 4px solid var(--color-primary);
+}
+
+.header-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  text-transform: uppercase;
+}
+
+.profile-info h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.badges-row {
+  display: flex;
+  gap: 8px;
+}
+
+.badge {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+}
+
+#reportPlatform {
+  color: var(--color-primary);
+  border-color: rgba(59, 130, 246, 0.25);
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+/* Jauge de score circulaire */
+.header-main-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.radial-progress {
+  width: 90px;
+  height: 90px;
+}
+
+.circular-chart {
+  display: block;
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.circle-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 2.8;
+}
+
+.circle {
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke: var(--color-success);
+  transition: stroke-dasharray 1s ease;
+}
+
+.percentage {
+  fill: var(--color-text-primary);
+  font-weight: 800;
+  font-size: 8px;
+  text-anchor: middle;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 650px) {
+  .report-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .header-main-stat {
+    align-self: center;
+  }
+}
+
+/* Grille des scores globaux */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 20px;
+  border-bottom: 3px solid transparent;
+}
+
+.stat-card.win { border-color: var(--color-success); }
+.stat-card.draw { border-color: var(--color-text-muted); }
+.stat-card.loss { border-color: var(--color-error); }
+
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.stat-card.win .stat-number { color: var(--color-success); }
+.stat-card.draw .stat-number { color: var(--color-text-secondary); }
+.stat-card.loss .stat-number { color: var(--color-error); }
+
+@media (max-width: 500px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   FICHE DE COACHING (VUE UNIQUE ET QUALITATIVE)
+   ========================================================================== */
+.coaching-section {
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  box-shadow: 0 10px 40px rgba(139, 92, 246, 0.08);
+  background: linear-gradient(135deg, rgba(27, 24, 47, 0.7) 0%, rgba(20, 24, 38, 0.8) 100%);
+}
+
+.coaching-section:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 12px;
+}
+
+.title-icon {
+  color: var(--color-secondary);
+}
+
+.section-title h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.coaching-summary {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  margin-bottom: 25px;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.02);
+  border-left: 3px solid var(--color-secondary);
+}
+
+.coaching-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.coaching-block {
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+.coaching-block h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.coaching-block.strengths h4 { color: var(--color-success); }
+.coaching-block.weaknesses h4 { color: var(--color-error); }
+
+.coaching-block ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.coaching-block li {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  position: relative;
+  padding-left: 24px;
+}
+
+.coaching-block.strengths li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--color-success);
+  font-weight: bold;
+}
+
+.coaching-block.weaknesses li::before {
+  content: "⚠";
+  position: absolute;
+  left: 0;
+  color: var(--color-error);
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .coaching-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   RECOMMENDATIONS & EXERCICES
+   ========================================================================== */
+.subsection-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+  padding-left: 14px;
+}
+
+.subsection-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 4px;
+  background-color: var(--color-primary);
+  border-radius: 2px;
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 25px;
+}
+
+.rec-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 24px;
+  background-color: rgba(21, 28, 45, 0.55);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+}
+
+.rec-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.08);
+  background-color: rgba(21, 28, 45, 0.8);
+}
+
+.rec-card h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rec-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.action-tip-box {
+  padding: 12px 16px;
+  border-radius: 6px;
+  background-color: rgba(59, 130, 246, 0.06);
+  border: 1px dashed rgba(59, 130, 246, 0.25);
+}
+
+.action-tip-box strong {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+  letter-spacing: 0.05em;
+}
+
+.action-tip-box span {
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+}
+
+@media (max-width: 500px) {
+  .recommendations-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   STATISTIQUES DE COULEUR (BLANCS VS NOIRS)
+   ========================================================================== */
+.color-comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.color-card {
+  overflow: hidden;
+  border-width: 1px;
+}
+
+.white-pieces {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(21, 28, 45, 0.7) 100%);
+}
+
+.black-pieces {
+  border-color: rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.25) 0%, rgba(21, 28, 45, 0.7) 100%);
+}
+
+.color-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 12px;
+}
+
+.chess-piece {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.white-pieces .chess-piece {
+  color: #f8fafc;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.black-pieces .chess-piece {
+  color: #38bdf8;
+}
+
+.color-header h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.color-stats-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.metric-row span {
+  color: var(--color-text-secondary);
+}
+
+.metric-row strong {
+  font-size: 1.05rem;
+}
+
+.color-accent {
+  color: var(--color-success);
+}
+
+/* Barre de progression personnalisée */
+.white-fill {
+  background: linear-gradient(90deg, #94a3b8 0%, #e2e8f0 100%);
+  box-shadow: 0 0 8px rgba(226, 232, 240, 0.3);
+}
+
+.black-fill {
+  background: linear-gradient(90deg, #1e293b 0%, #3b82f6 100%);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.3);
+}
+
+/* Distribution des parties */
+.outcome-split {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.outcome-badge {
+  text-align: center;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.w-win, .b-win {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.w-draw, .b-draw {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--color-text-secondary);
+}
+
+.w-loss, .b-loss {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+@media (max-width: 768px) {
+  .color-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   ANALYSE DES OUVERTURES
+   ========================================================================== */
+.openings-section {
+  position: relative;
+}
+
+.openings-section .title-icon {
+  color: var(--color-info);
+}
+
+.openings-report-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.opening-advice-box {
+  padding: 16px 20px;
+  background-color: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-info);
+}
+
+.opening-advice-box h5 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  color: var(--color-info);
+  letter-spacing: 0.05em;
+}
+
+.opening-advice-box p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.openings-lists-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.openings-list-box h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--color-text-secondary);
+}
+
+.opening-list-details {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opening-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.opening-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 75%;
+}
+
+.opening-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text-primary);
+}
+
+.opening-count {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.opening-percentage {
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.best-percent {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.worst-percent {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+@media (max-width: 768px) {
+  .openings-report-grid, .openings-lists-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   TACTIQUE & GESTION DE LA PENDULE
+   ========================================================================== */
+.tactics-section .title-icon {
+  color: var(--color-warning);
+}
+
+.tactics-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.metric-tile {
+  background-color: rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tile-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+#statsTimeoutLosses { color: var(--color-warning); }
+#statsEarlyLosses { color: var(--color-error); }
+
+.tile-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.tile-subtitle {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 600px) {
+  .tactics-metrics-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Graphique des causes de défaite */
+.defeat-breakdown-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.defeat-breakdown-container h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.defeat-bar-chart {
+  height: 28px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: 14px;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+.defeat-segment {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  transition: width 0.8s cubic-bezier(0.1, 0.8, 0.3, 1);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.segment-mate { background-color: #ef4444; }
+.segment-resign { background-color: #f59e0b; }
+.segment-timeout { background-color: #3b82f6; }
+.segment-other { background-color: #64748b; }
+
+.defeat-segment .label {
+  padding: 0 4px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.defeat-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 5px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.mate { background-color: #ef4444; }
+.dot.resign { background-color: #f59e0b; }
+.dot.timeout { background-color: #3b82f6; }
+.dot.other { background-color: #64748b; }
+
+/* ==========================================================================
+   FOOTER COMPONENT
+   ========================================================================== */
+.app-footer {
+  text-align: center;
+  padding: 30px 0 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   KEYFRAME ANIMATIONS
+   ========================================================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(3deg);
+  }
+}
+
+@keyframes sk-cubemove {
+  25% { 
+    transform: translateX(22px) rotate(-90deg) scale(0.5);
+  } 50% { 
+    transform: translateX(22px) translateY(22px) rotate(-180deg);
+  } 75% { 
+    transform: translateX(0px) translateY(22px) rotate(-270deg) scale(0.5);
+  } 100% { 
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes progressPulse {
+  0% {
+    opacity: 0.6;
+    transform: scaleX(0.7) translateX(-20%);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1) translateX(20%);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scaleX(0.7) translateX(120%);
+  }
+}

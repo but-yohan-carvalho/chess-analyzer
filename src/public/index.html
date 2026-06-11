@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyseur de Profil d'Échecs - Coaching Personnalisé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Hero / Header de Recherche -->
+    <header class="app-header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" width="32" height="32" class="chess-knight-icon">
+          <path fill="currentColor" d="M19,22H5V20H19V22M17,10C17,12.38 15.62,14.44 13.67,15.44C13,15.78 12.32,16 11.5,16C10.5,16 9.61,15.65 8.89,15.06C8.25,14.54 7.73,13.88 7.37,13.1C7.12,12.58 7,12 7,11.33C7,9.5 8.12,8.04 9.69,7.5C9.37,6.8 9,6.03 9,5.22C9,3.44 10.44,2 12.22,2C13.22,2 14.11,2.46 14.7,3.17C15.91,3.46 17,4.42 17,6V7.5C18.1,7.5 19,8.4 19,9.5V10M15,9V6C15,5.5 14.5,5 14,5H13C12.5,5 12,5.5 12,6V9H15Z"/>
+        </svg>
+        <h1>Chess Profile Analyzer</h1>
+      </div>
+      <p class="subtitle">Obtenez un rapport de coaching complet en analysant vos 100 dernières parties</p>
+    </header>
+
+    <!-- Section Formulaire -->
+    <main class="main-content">
+      <section class="search-section card">
+        <form id="analyzerForm" class="search-form">
+          <div class="form-group platform-group">
+            <label>Choisissez la plateforme :</label>
+            <div class="platform-selector">
+              <input type="radio" id="platformLichess" name="platform" value="lichess" checked>
+              <label for="platformLichess" class="platform-btn lichess-btn">
+                <span class="platform-name">Lichess</span>
+              </label>
+
+              <input type="radio" id="platformChessCom" name="platform" value="chess.com">
+              <label for="platformChessCom" class="platform-btn chesscom-btn">
+                <span class="platform-name">Chess.com</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group username-group">
+            <label for="username">Nom d'utilisateur / Pseudo :</label>
+            <div class="input-wrapper">
+              <input type="text" id="username" placeholder="Entrez le pseudo du joueur..." required>
+              <button type="submit" id="submitBtn">
+                <span>Analyser</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="arrow-icon">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Écran de Chargement -->
+      <section id="loadingSection" class="loading-section card hidden">
+        <div class="spinner-container">
+          <div class="chess-spinner">
+            <div class="cube1"></div>
+            <div class="cube2"></div>
+          </div>
+        </div>
+        <h3>Analyse en cours...</h3>
+        <p id="loadingStatusText">Récupération des données historiques des API publiques...</p>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill"></div>
+        </div>
+      </section>
+
+      <!-- Section Erreur -->
+      <section id="errorSection" class="error-section card hidden">
+        <div class="error-icon">⚠️</div>
+        <h3>Une erreur est survenue</h3>
+        <p id="errorText">Pseudo introuvable ou erreur réseau. Veuillez réessayer.</p>
+      </section>
+
+      <!-- SECTION RAPPORT (Masquée par défaut) -->
+      <section id="reportSection" class="report-section hidden">
+        
+        <!-- En-tête du rapport -->
+        <div class="report-header card">
+          <div class="header-profile">
+            <div class="profile-avatar" id="playerAvatarLetter">U</div>
+            <div class="profile-info">
+              <h2 id="reportUsername">NomDuJoueur</h2>
+              <div class="badges-row">
+                <span class="badge" id="reportPlatform">Lichess</span>
+                <span class="badge" id="reportGamesCount">100 parties</span>
+              </div>
+            </div>
+          </div>
+          <div class="header-main-stat">
+            <div class="radial-progress">
+              <svg viewBox="0 0 36 36" class="circular-chart">
+                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="circle" id="radialProgressPath" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <text x="18" y="20.35" class="percentage" id="radialProgressPercent">0%</text>
+              </svg>
+            </div>
+            <span class="stat-label">Taux de victoire global</span>
+          </div>
+        </div>
+
+        <!-- Grille des statistiques globales -->
+        <div class="stats-grid">
+          <div class="stat-card card win">
+            <div class="stat-number" id="statsWins">0</div>
+            <div class="stat-label">Victoires</div>
+          </div>
+          <div class="stat-card card draw">
+            <div class="stat-number" id="statsDraws">0</div>
+            <div class="stat-label">Nuls</div>
+          </div>
+          <div class="stat-card card loss">
+            <div class="stat-number" id="statsLosses">0</div>
+            <div class="stat-label">Défaites</div>
+          </div>
+        </div>
+
+        <!-- Section Fiche de Coaching (Le clou du spectacle) -->
+        <div class="coaching-section card">
+          <div class="section-title">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <h3>Fiche de Coaching Personnalisée</h3>
+          </div>
+          
+          <div class="coaching-summary" id="coachingSummary">
+            Chargement du diagnostic de jeu...
+          </div>
+
+          <div class="coaching-details-grid">
+            <div class="coaching-block strengths">
+              <h4>🛡️ Vos Forces</h4>
+              <ul id="coachingStrengthsList">
+                <!-- Rempli dynamiquement -->
+              </ul>
+            </div>
+            <div class="coaching-block weaknesses">
+              <h4>🎯 Vos Faiblesses</h4>
+              <ul id="coachingWeaknessesList">
+                <!-- Rempli dynamiquement -->
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Conseils stratégiques -->
+        <div class="recommendations-container">
+          <h3 class="subsection-title">Plan d'action & Exercices recommandés</h3>
+          <div class="recommendations-grid" id="coachingRecommendations">
+            <!-- Cartes d'exercices remplies dynamiquement -->
+          </div>
+        </div>
+
+        <!-- Section Comparaison par Couleur (Blancs vs Noirs) -->
+        <div class="color-comparison-grid">
+          
+          <!-- Pièces Blanches -->
+          <div class="color-card card white-pieces">
+            <div class="color-header">
+              <span class="chess-piece">♔</span>
+              <h4>Avec les Blancs</h4>
+            </div>
+            <div class="color-stats-body">
+              <div class="metric-row">
+                <span>Parties jouées :</span>
+                <strong id="whiteGames">0</strong>
+              </div>
+              <div class="metric-row">
+                <span>Taux de victoire :</span>
+                <strong class="color-accent" id="whiteWinrate">0%</strong>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill white-fill" id="whiteProgress"></div>
+              </div>
+              <div class="outcome-split">
+                <span class="outcome-badge w-win" id="whiteWins">0 V</span>
+                <span class="outcome-badge w-draw" id="whiteDraws">0 N</span>
+                <span class="outcome-badge w-loss" id="whiteLosses">0 D</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pièces Noires -->
+          <div class="color-card card black-pieces">
+            <div class="color-header">
+              <span class="chess-piece">♚</span>
+              <h4>Avec les Noirs</h4>
+            </div>
+            <div class="color-stats-body">
+              <div class="metric-row">
+                <span>Parties jouées :</span>
+                <strong id="blackGames">0</strong>
+              </div>
+              <div class="metric-row">
+                <span>Taux de victoire :</span>
+                <strong class="color-accent" id="blackWinrate">0%</strong>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill black-fill" id="blackProgress"></div>
+              </div>
+              <div class="outcome-split">
+                <span class="outcome-badge b-win" id="blackWins">0 V</span>
+                <span class="outcome-badge b-draw" id="blackDraws">0 N</span>
+                <span class="outcome-badge b-loss" id="blackLosses">0 D</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Section Répertoire d'Ouvertures -->
+        <div class="openings-section card">
+          <div class="section-title">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <h3>Analyse des Ouvertures</h3>
+          </div>
+
+          <div class="openings-report-grid">
+            <div class="opening-advice-box">
+              <h5>♔ Conseil Blancs</h5>
+              <p id="openingAdviceWhite">Conseil ouvertures blanches...</p>
+            </div>
+            <div class="opening-advice-box">
+              <h5>♚ Conseil Noirs</h5>
+              <p id="openingAdviceBlack">Conseil ouvertures noires...</p>
+            </div>
+          </div>
+
+          <div class="openings-lists-grid">
+            <div class="openings-list-box">
+              <h4>Meilleures ouvertures (Taux de victoires élevé)</h4>
+              <ul class="opening-list-details" id="bestOpeningsList">
+                <!-- Rempli dynamiquement -->
+              </ul>
+            </div>
+            <div class="openings-list-box">
+              <h4>Ouvertures à réviser (Faible réussite)</h4>
+              <ul class="opening-list-details" id="worstOpeningsList">
+                <!-- Rempli dynamiquement -->
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Tactique & Gestion de la Pendule -->
+        <div class="tactics-section card">
+          <div class="section-title">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <h3>Régularité & Gestion du Temps</h3>
+          </div>
+
+          <div class="tactics-metrics-row">
+            <div class="metric-tile">
+              <span class="tile-number" id="statsAvgMoves">0</span>
+              <span class="tile-label">Longueur Moyenne (coups)</span>
+              <span class="tile-subtitle">Durée d'une partie classique</span>
+            </div>
+            <div class="metric-tile">
+              <span class="tile-number" id="statsEarlyLosses">0</span>
+              <span class="tile-label">Gaffes Précoces</span>
+              <span class="tile-subtitle">Parties perdues en moins de 15 coups</span>
+            </div>
+            <div class="metric-tile">
+              <span class="tile-number" id="statsTimeoutLosses">0</span>
+              <span class="tile-label">Défaites au Temps</span>
+              <span class="tile-subtitle">Parties perdues par drapeau tombé</span>
+            </div>
+          </div>
+
+          <div class="defeat-breakdown-container">
+            <h4>Répartition des causes de vos défaites</h4>
+            <div class="defeat-bar-chart" id="defeatBarChart">
+              <div class="defeat-segment segment-mate" style="width: 0%;" title="Mat"><span class="label">Mat: 0%</span></div>
+              <div class="defeat-segment segment-resign" style="width: 0%;" title="Abandon"><span class="label">Abandon: 0%</span></div>
+              <div class="defeat-segment segment-timeout" style="width: 0%;" title="Temps"><span class="label">Temps: 0%</span></div>
+              <div class="defeat-segment segment-other" style="width: 0%;" title="Autre"><span class="label">Autre: 0%</span></div>
+            </div>
+            <div class="defeat-legend">
+              <span class="legend-item"><span class="dot mate"></span> Échec & Mat</span>
+              <span class="legend-item"><span class="dot resign"></span> Abandon</span>
+              <span class="legend-item"><span class="dot timeout"></span> Temps écoulé</span>
+              <span class="legend-item"><span class="dot other"></span> Autre</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Chess Profile Analyzer &bull; Réalisé en TypeScript, Node.js, Express &amp; chess.js</p>
+    </footer>
+
+  </div>
+</body>
+</html>
