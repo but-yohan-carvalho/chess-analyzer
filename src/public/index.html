@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Analyseur de Profil d'Échecs - Coaching Personnalisé</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8/assets/chessboard.css">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <div class="app-container">
-    
+
     <!-- Hero / Header de Recherche -->
     <header class="app-header">
       <div class="logo">
         <svg viewBox="0 0 24 24" width="32" height="32" class="chess-knight-icon">
-          <path fill="currentColor" d="M19,22H5V20H19V22M17,10C17,12.38 15.62,14.44 13.67,15.44C13,15.78 12.32,16 11.5,16C10.5,16 9.61,15.65 8.89,15.06C8.25,14.54 7.73,13.88 7.37,13.1C7.12,12.58 7,12 7,11.33C7,9.5 8.12,8.04 9.69,7.5C9.37,6.8 9,6.03 9,5.22C9,3.44 10.44,2 12.22,2C13.22,2 14.11,2.46 14.7,3.17C15.91,3.46 17,4.42 17,6V7.5C18.1,7.5 19,8.4 19,9.5V10M15,9V6C15,5.5 14.5,5 14,5H13C12.5,5 12,5.5 12,6V9H15Z"/>
+          <path fill="currentColor"
+            d="M19,22H5V20H19V22M17,10C17,12.38 15.62,14.44 13.67,15.44C13,15.78 12.32,16 11.5,16C10.5,16 9.61,15.65 8.89,15.06C8.25,14.54 7.73,13.88 7.37,13.1C7.12,12.58 7,12 7,11.33C7,9.5 8.12,8.04 9.69,7.5C9.37,6.8 9,6.03 9,5.22C9,3.44 10.44,2 12.22,2C13.22,2 14.11,2.46 14.7,3.17C15.91,3.46 17,4.42 17,6V7.5C18.1,7.5 19,8.4 19,9.5V10M15,9V6C15,5.5 14.5,5 14,5H13C12.5,5 12,5.5 12,6V9H15Z" />
         </svg>
         <h1>Chess Profile Analyzer</h1>
       </div>
@@ -48,7 +53,8 @@
               <input type="text" id="username" placeholder="Entrez le pseudo du joueur..." required>
               <button type="submit" id="submitBtn">
                 <span>Analyser</span>
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="arrow-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  class="arrow-icon">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
@@ -82,7 +88,7 @@
 
       <!-- SECTION RAPPORT (Masquée par défaut) -->
       <section id="reportSection" class="report-section hidden">
-        
+
         <!-- En-tête du rapport -->
         <div class="report-header card">
           <div class="header-profile">
@@ -98,8 +104,10 @@
           <div class="header-main-stat">
             <div class="radial-progress">
               <svg viewBox="0 0 36 36" class="circular-chart">
-                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                <path class="circle" id="radialProgressPath" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="circle" id="radialProgressPath" stroke-dasharray="0, 100"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                 <text x="18" y="20.35" class="percentage" id="radialProgressPercent">0%</text>
               </svg>
             </div>
@@ -126,12 +134,13 @@
         <!-- Section Fiche de Coaching (Le clou du spectacle) -->
         <div class="coaching-section card">
           <div class="section-title">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+              class="title-icon">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
             </svg>
             <h3>Fiche de Coaching Personnalisée</h3>
           </div>
-          
+
           <div class="coaching-summary" id="coachingSummary">
             Chargement du diagnostic de jeu...
           </div>
@@ -160,9 +169,92 @@
           </div>
         </div>
 
+        <!-- Section Visualiseur de Parties -->
+        <div class="games-viewer-section card">
+          <div class="section-title">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+              class="title-icon">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+              <line x1="15" y1="3" x2="15" y2="21"></line>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="3" y1="15" x2="21" y2="15"></line>
+            </svg>
+            <h3>Visualiseur de Parties</h3>
+          </div>
+
+          <div class="viewer-layout">
+            <!-- Colonne Gauche : Liste des parties -->
+            <div class="games-list-container">
+              <h4>Dernières parties</h4>
+              <div class="games-list" id="gamesList">
+                <!-- Rempli dynamiquement -->
+              </div>
+            </div>
+
+            <!-- Colonne Droite : Échiquier et Coups -->
+            <div class="board-column">
+              <!-- En-tête de la partie active -->
+              <div class="active-game-header" id="activeGameHeader">
+                Sélectionnez une partie pour la visualiser
+              </div>
+
+              <div class="board-and-moves">
+                <!-- L'échiquier -->
+                <div class="chessboard-wrapper">
+                  <div id="chessboard" class="board"></div>
+                  <!-- Boutons de contrôle -->
+                  <div class="board-controls">
+                    <button id="btnStart" title="Début (<<)" class="control-btn">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polygon points="11 19 2 12 11 5 11 19"></polygon>
+                        <polygon points="22 19 13 12 22 5 22 19"></polygon>
+                      </svg>
+                    </button>
+                    <button id="btnPrev" title="Précédent (<)" class="control-btn">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                      </svg>
+                    </button>
+                    <button id="btnFlip" title="Retourner l'échiquier (F)" class="control-btn">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                      </svg>
+                    </button>
+                    <button id="btnNext" title="Suivant (>)" class="control-btn">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                      </svg>
+                    </button>
+                    <button id="btnEnd" title="Fin (>>)" class="control-btn">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polygon points="13 5 22 12 13 19 13 5"></polygon>
+                        <polygon points="2 5 11 12 2 19 2 5"></polygon>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Liste des coups -->
+                <div class="moves-container">
+                  <h4>Liste des coups</h4>
+                  <div class="moves-list" id="movesList">
+                    <!-- Rempli dynamiquement -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Section Comparaison par Couleur (Blancs vs Noirs) -->
         <div class="color-comparison-grid">
-          
+
           <!-- Pièces Blanches -->
           <div class="color-card card white-pieces">
             <div class="color-header">
@@ -220,7 +312,8 @@
         <!-- Section Répertoire d'Ouvertures -->
         <div class="openings-section card">
           <div class="section-title">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+              class="title-icon">
               <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
               <polyline points="2 17 12 22 22 17"></polyline>
               <polyline points="2 12 12 17 22 12"></polyline>
@@ -258,7 +351,8 @@
         <!-- Section Tactique & Gestion de la Pendule -->
         <div class="tactics-section card">
           <div class="section-title">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+              class="title-icon">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
@@ -286,10 +380,14 @@
           <div class="defeat-breakdown-container">
             <h4>Répartition des causes de vos défaites</h4>
             <div class="defeat-bar-chart" id="defeatBarChart">
-              <div class="defeat-segment segment-mate" style="width: 0%;" title="Mat"><span class="label">Mat: 0%</span></div>
-              <div class="defeat-segment segment-resign" style="width: 0%;" title="Abandon"><span class="label">Abandon: 0%</span></div>
-              <div class="defeat-segment segment-timeout" style="width: 0%;" title="Temps"><span class="label">Temps: 0%</span></div>
-              <div class="defeat-segment segment-other" style="width: 0%;" title="Autre"><span class="label">Autre: 0%</span></div>
+              <div class="defeat-segment segment-mate" style="width: 0%;" title="Mat"><span class="label">Mat: 0%</span>
+              </div>
+              <div class="defeat-segment segment-resign" style="width: 0%;" title="Abandon"><span class="label">Abandon:
+                  0%</span></div>
+              <div class="defeat-segment segment-timeout" style="width: 0%;" title="Temps"><span class="label">Temps:
+                  0%</span></div>
+              <div class="defeat-segment segment-other" style="width: 0%;" title="Autre"><span class="label">Autre:
+                  0%</span></div>
             </div>
             <div class="defeat-legend">
               <span class="legend-item"><span class="dot mate"></span> Échec & Mat</span>
@@ -309,5 +407,7 @@
     </footer>
 
   </div>
+  <script type="module" src="app.js"></script>
 </body>
+
 </html>

@@ -42,7 +42,8 @@ router.post('/analyze', async (req: Request, res: Response) => {
 
     return res.json({
       summary: analysisSummary,
-      coaching: coachingReport
+      coaching: coachingReport,
+      games: games
     });
 
   } catch (error: any) {

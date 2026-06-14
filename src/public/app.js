@@ -1,3 +1,9 @@
+import { Chess } from 'https://cdn.jsdelivr.net/npm/chess.js@1.0.0-beta.6/+esm';
+import { Chessboard } from 'https://cdn.jsdelivr.net/npm/cm-chessboard@8/src/Chessboard.js';
+
+const FEN_START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+const FEN_EMPTY = "8/8/8/8/8/8/8/8";
+
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('analyzerForm');
   const submitBtn = document.getElementById('submitBtn');
@@ -8,6 +14,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const errorSection = document.getElementById('errorSection');
   const errorText = document.getElementById('errorText');
   const reportSection = document.getElementById('reportSection');
+
+  // VARIABLES D'ÉTAT DU VISUALISEUR DE PARTIES
+  let activeGamesList = [];
+  let selectedGameIndex = -1;
+  let activeBoardInstance = null;
+  let activeHistory = [];
+  let activeMoveIndex = -1;
 
   // Messages d'attente dynamiques pendant l'analyse
   const LOADING_MESSAGES = [
@@ -200,6 +213,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // Graphique des causes de défaite
     renderDefeatChart(summary);
 
+    // Initialisation du visualiseur de parties
+    activeGamesList = data.games || [];
+    renderGamesList();
+    if (activeGamesList.length > 0) {
+      loadGame(0);
+    } else {
+      document.getElementById('activeGameHeader').textContent = "Aucune partie disponible";
+      document.getElementById('gamesList').innerHTML = '<div style="color: var(--color-text-muted); text-align: center; padding: 20px;">Aucune partie trouvée.</div>';
+      document.getElementById('movesList').innerHTML = '';
+      if (activeBoardInstance) {
+        activeBoardInstance.setPosition(FEN_EMPTY);
+      }
+    }
+
     // Révéler le rapport final
     reportSection.classList.remove('hidden');
     
@@ -315,5 +342,254 @@ document.addEventListener('DOMContentLoaded', () => {
       element.style.width = '0%';
       element.style.display = 'none';
     }
+  }
+
+  // EVENT LISTENERS POUR LA NAVIGATION DE L'ÉCHIQUIER
+  document.getElementById('btnStart').addEventListener('click', () => {
+    if (activeHistory.length === 0) return;
+    activeMoveIndex = -1;
+    updateBoardToActiveMove();
+  });
+
+  document.getElementById('btnPrev').addEventListener('click', () => {
+    if (activeHistory.length === 0) return;
+    if (activeMoveIndex >= 0) {
+      activeMoveIndex--;
+      updateBoardToActiveMove();
+    }
+  });
+
+  document.getElementById('btnFlip').addEventListener('click', () => {
+    if (!activeBoardInstance) return;
+    const currentOrientation = activeBoardInstance.getOrientation();
+    activeBoardInstance.setOrientation(currentOrientation === 'white' ? 'black' : 'white');
+  });
+
+  document.getElementById('btnNext').addEventListener('click', () => {
+    if (activeHistory.length === 0) return;
+    if (activeMoveIndex < activeHistory.length - 1) {
+      activeMoveIndex++;
+      updateBoardToActiveMove();
+    }
+  });
+
+  document.getElementById('btnEnd').addEventListener('click', () => {
+    if (activeHistory.length === 0) return;
+    activeMoveIndex = activeHistory.length - 1;
+    updateBoardToActiveMove();
+  });
+
+  // FONCTIONS DU VISUALISEUR
+  function renderGamesList() {
+    const listEl = document.getElementById('gamesList');
+    listEl.innerHTML = '';
+
+    activeGamesList.forEach((game, idx) => {
+      const item = document.createElement('div');
+      item.className = 'game-item';
+      
+      const userIsWhite = game.white.username.toLowerCase() === usernameInput.value.trim().toLowerCase();
+      const opponent = userIsWhite ? game.black.username : game.white.username;
+      const opponentRating = userIsWhite ? game.black.rating : game.white.rating;
+      const playerResult = userIsWhite ? game.white.result : game.black.result;
+      
+      let outcomeClass = 'draw';
+      let outcomeLetter = 'N';
+      if (playerResult === 'win') {
+        outcomeClass = 'win';
+        outcomeLetter = 'V';
+      } else if (
+        playerResult === 'draw' || 
+        playerResult === 'agreed' || 
+        playerResult === 'stalemate' || 
+        playerResult === 'repetition' || 
+        playerResult === 'insufficient' || 
+        playerResult === '50move'
+      ) {
+        outcomeClass = 'draw';
+        outcomeLetter = 'N';
+      } else {
+        outcomeClass = 'loss';
+        outcomeLetter = 'D';
+      }
+
+      const date = new Date(game.createdAt);
+      const dateStr = date.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: '2-digit' });
+      const opening = game.openingName ? game.openingName.split(' - ').pop() : 'Ouverture inconnue';
+
+      item.innerHTML = `
+        <div class="game-item-meta">
+          <div class="game-item-players" title="vs ${opponent}">vs ${opponent} (${opponentRating})</div>
+          <div class="game-item-sub">${game.timeClass.toUpperCase()} &bull; ${dateStr} &bull; ${opening}</div>
+        </div>
+        <div class="game-item-outcome ${outcomeClass}">${outcomeLetter}</div>
+      `;
+
+      item.addEventListener('click', () => {
+        loadGame(idx);
+      });
+
+      listEl.appendChild(item);
+    });
+  }
+
+  function loadGame(gameIndex) {
+    selectedGameIndex = gameIndex;
+    const game = activeGamesList[gameIndex];
+    if (!game) return;
+
+    document.querySelectorAll('.game-item').forEach((item, idx) => {
+      if (idx === gameIndex) {
+        item.classList.add('active');
+      } else {
+        item.classList.remove('active');
+      }
+    });
+
+    const userIsWhite = game.white.username.toLowerCase() === usernameInput.value.trim().toLowerCase();
+    const platform = game.platform === 'lichess' ? 'Lichess' : 'Chess.com';
+    const activeHeader = document.getElementById('activeGameHeader');
+    
+    let outcomeText = "";
+    const pResult = userIsWhite ? game.white.result : game.black.result;
+    if (pResult === 'win') outcomeText = "Victoire";
+    else if (pResult === 'draw' || pResult === 'agreed' || pResult === 'stalemate' || pResult === 'repetition' || pResult === 'insufficient' || pResult === '50move') outcomeText = "Nul";
+    else outcomeText = "Défaite";
+
+    activeHeader.innerHTML = `
+      <div style="font-weight: 700; color: var(--color-text-primary); margin-bottom: 4px;">
+        ${game.white.username} (${game.white.rating}) vs ${game.black.username} (${game.black.rating})
+      </div>
+      <div style="font-size: 0.85rem; color: var(--color-text-secondary);">
+        Plateforme : ${platform} &bull; Résultat : <strong>${outcomeText}</strong> &bull; Ouverture : ${game.openingName || 'Inconnue'}
+      </div>
+    `;
+
+    const chess = new Chess();
+    activeHistory = [];
+    activeMoveIndex = -1;
+
+    let moves = [];
+    if (game.platform === 'lichess' && game.moves) {
+      moves = game.moves.split(' ');
+    } else if (game.pgn) {
+      try {
+        chess.loadPgn(game.pgn);
+        moves = chess.history();
+      } catch (e) {
+        if (game.moves) {
+          moves = game.moves.split(' ');
+        }
+      }
+    }
+
+    chess.reset();
+    for (let i = 0; i < moves.length; i++) {
+      try {
+        const moveObj = chess.move(moves[i]);
+        activeHistory.push({
+          fen: chess.fen(),
+          san: moveObj.san,
+          color: moveObj.color,
+          num: Math.floor(i / 2) + 1
+        });
+      } catch (e) {
+        console.error("Erreur de rejeu de coup:", moves[i], e);
+        break;
+      }
+    }
+
+    const playerIsWhite = game.white.username.toLowerCase() === usernameInput.value.trim().toLowerCase();
+    const boardEl = document.getElementById('chessboard');
+    
+    if (!activeBoardInstance) {
+      activeBoardInstance = new Chessboard(boardEl, {
+        position: FEN_START,
+        orientation: playerIsWhite ? "white" : "black",
+        assetsUrl: "https://cdn.jsdelivr.net/npm/cm-chessboard@8/assets/"
+      });
+    } else {
+      activeBoardInstance.setOrientation(playerIsWhite ? "white" : "black");
+      activeBoardInstance.setPosition(FEN_START, false);
+    }
+
+    const movesListEl = document.getElementById('movesList');
+    movesListEl.innerHTML = '';
+
+    if (activeHistory.length === 0) {
+      movesListEl.innerHTML = '<div style="color: var(--color-text-muted); font-style: italic;">Pas de coups enregistrés pour cette partie.</div>';
+      return;
+    }
+
+    let currentTurnDiv = null;
+    activeHistory.forEach((step, idx) => {
+      if (step.color === 'w') {
+        currentTurnDiv = document.createElement('div');
+        currentTurnDiv.className = 'move-turn';
+        
+        const turnNum = document.createElement('span');
+        turnNum.className = 'move-turn-num';
+        turnNum.textContent = `${step.num}.`;
+        currentTurnDiv.appendChild(turnNum);
+        
+        const whitePly = document.createElement('span');
+        whitePly.className = 'move-ply';
+        whitePly.textContent = step.san;
+        whitePly.addEventListener('click', () => {
+          activeMoveIndex = idx;
+          updateBoardToActiveMove();
+        });
+        currentTurnDiv.appendChild(whitePly);
+        movesListEl.appendChild(currentTurnDiv);
+      } else {
+        if (!currentTurnDiv) {
+          currentTurnDiv = document.createElement('div');
+          currentTurnDiv.className = 'move-turn';
+          
+          const turnNum = document.createElement('span');
+          turnNum.className = 'move-turn-num';
+          turnNum.textContent = `${step.num}...`;
+          currentTurnDiv.appendChild(turnNum);
+          
+          const emptyWhite = document.createElement('span');
+          emptyWhite.className = 'move-ply';
+          emptyWhite.style.visibility = 'hidden';
+          currentTurnDiv.appendChild(emptyWhite);
+          movesListEl.appendChild(currentTurnDiv);
+        }
+        
+        const blackPly = document.createElement('span');
+        blackPly.className = 'move-ply';
+        blackPly.textContent = step.san;
+        blackPly.addEventListener('click', () => {
+          activeMoveIndex = idx;
+          updateBoardToActiveMove();
+        });
+        currentTurnDiv.appendChild(blackPly);
+      }
+    });
+
+    activeMoveIndex = -1;
+    updateBoardToActiveMove();
+  }
+
+  function updateBoardToActiveMove() {
+    if (!activeBoardInstance) return;
+    
+    let fen = FEN_START;
+    if (activeMoveIndex >= 0) {
+      fen = activeHistory[activeMoveIndex].fen;
+    }
+    
+    activeBoardInstance.setPosition(fen, true);
+    
+    document.querySelectorAll('.move-ply').forEach((el, idx) => {
+      if (idx === activeMoveIndex) {
+        el.classList.add('active');
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        el.classList.remove('active');
+      }
+    });
   }
 });

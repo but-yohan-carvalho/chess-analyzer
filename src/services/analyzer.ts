@@ -54,9 +54,9 @@ export interface AnalysisSummary {
 
 // Dictionnaire de secours (Fallback) pour identifier les ouvertures par les premiers coups
 const COMMON_OPENINGS: { [movesPrefix: string]: string } = {
-  'e4 e5 Nf3 Nc6 Bb5': 'Partie Ruy Lopez (Espagnole)',
-  'e4 e5 Nf3 Nc6 Bc4': 'Partie Italienne',
-  'e4 e5 Nf3 Nc6 d4': 'Partie Écossaise',
+  'e4 e5 Nf3 Nc6 Bb5': 'Ouverture Espagnole (Ruy Lopez)',
+  'e4 e5 Nf3 Nc6 Bc4': 'Ouverture Italienne',
+  'e4 e5 Nf3 Nc6 d4': 'Ouverture Écossaise',
   'e4 c5': 'Défense Sicilienne',
   'e4 e6': 'Défense Française',
   'e4 c6': 'Défense Caro-Kann',
